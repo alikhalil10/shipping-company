@@ -176,7 +176,7 @@ def main():
     print("===== DeliveryAddress Copy Demo =====")
     original = DeliveryAddress("Cairo", "Tahrir Street", 10)
     copy = original  # copies the reference, not the object
-    copy.city = "Alexandria"
+    copy.city = "giza"
     copy.street = "Corniche Road"
     copy.building_number = 99
 
