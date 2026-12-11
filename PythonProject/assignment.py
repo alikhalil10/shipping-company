@@ -18,7 +18,7 @@ class Shipment:
         self._destination = destination
         self.description = description
         self.weight = weight
-        self._set_delivery_fee(delivery_fee)
+
 
     @property
     def tracking_code(self):
@@ -49,7 +49,7 @@ class Shipment:
     @property
     def delivery_fee(self):
         return self._delivery_fee
-
+    @delivery_fee.setter
     def _set_delivery_fee(self, value):
         self._delivery_fee = value
 
@@ -81,15 +81,13 @@ class DeliveryCenter:
     def __init__(self):
         self._shipments = [None] * 10
 
-    def __getitem__(self, index):
+    def indexer(self, index):
         if index < 0 or index >= 10:
             return None
         return self._shipments[index]
 
-    def __setitem__(self, index, shipment):
-        if index < 0 or index >= 10:
-            return
-        self._shipments[index] = shipment
+    def __getitem__(self, index):
+        return self.indexer(index)
 
     def add_shipment(self, shipment):
         for i in range(10):
@@ -128,7 +126,7 @@ def read_fee(message):
 def main():
     center = DeliveryCenter()
     for i in range(1, 4):
-        print("\n--- Shipment", i, "---")
+        print("--- Shipment", i, "---")
         code = read_text("Tracking code: ")
         description = read_text("Description: ")
         weight = read_number("Weight (kg): ")
@@ -142,7 +140,7 @@ def main():
             print("Delivery center is full.")
     print("===== All Shipments =====")
     for i in range(3):
-        shipment = center[i]
+        shipment = center.indexer(i)
         if shipment is not None:
             shipment.print_shipment()
             print()
@@ -157,11 +155,11 @@ def main():
         found.print_shipment()
     else:
         print("Shipment not found.")
-    print("\n===== DeliveryAddress Copy Demo =====")
-    original = DeliveryAddress("Cairo", "Tahrir Street", 10)
+    print("===== DeliveryAddress Copy Demo =====")
+    original = DeliveryAddress("Cairo", "OMAR HARB", 10)
     copy = original
     copy.city = "giza"
-    copy.street = "Corniche Road"
+    copy.street = "alahram"
     copy.building_number = 99
     print("Original:", original.get_full_address())
     print("Copy    :", copy.get_full_address())
